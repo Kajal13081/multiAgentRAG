@@ -25,7 +25,7 @@ public class Indexer {
     private final VectorStore vectorStore;
     private final LuceneRetriever luceneRetriever;
 
-    @Value("${oracle.chroma.documents-collection}")
+    @Value("${prism.chroma.documents-collection}")
     private String documentsCollection;
 
     public Indexer(DocumentParser parser, Chunker chunker,

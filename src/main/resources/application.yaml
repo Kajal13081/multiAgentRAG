@@ -1,6 +1,6 @@
 spring:
   application:
-    name: oracle-rag
+    name: prism-rag
   jackson:
     default-property-inclusion: non_null
 
@@ -11,7 +11,7 @@ server:
     include-binding-errors: always
     include-stacktrace: on_param
 
-oracle:
+prism:
   groq:
     api-key: ${GROQ_API_KEY}
     base-url: https://api.groq.com/openai/v1
@@ -19,12 +19,12 @@ oracle:
     temperature: 0.1
   chroma:
     url: ${CHROMA_URL:http://localhost:8000}
-    documents-collection: oracle_documents
-    episodic-collection: oracle_episodic
+    documents-collection: prism_documents
+    episodic-collection: prism_episodic
   lucene:
     index-path: ${LUCENE_INDEX_PATH:./lucene-index}
   sqlite:
-    db-path: ${SQLITE_DB_PATH:./oracle-semantic.db}
+    db-path: ${SQLITE_DB_PATH:./prism-semantic.db}
   retrieval:
     top-k: 5
     rrf-k: 60

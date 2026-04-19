@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 /**
- * POST /api/query — invoke the full ORACLE agent graph and return a structured response.
+ * POST /api/query — invoke the full PRISM agent graph and return a structured response.
  *
  * Request body:
  * {
@@ -17,20 +17,20 @@ import java.util.*;
  *   "sessionId": "user-session-abc123"   (optional, auto-generated if absent)
  * }
  *
- * Response: OracleResponse with answer, provenanceChain, reasoningTrace, confidence, contradictions.
+ * Response: PrismResponse with answer, provenanceChain, reasoningTrace, confidence, contradictions.
  */
 @RestController
 @RequestMapping("/api")
 public class QueryController {
 
-    private final StateGraph<AgentState> oracleStateGraph;
+    private final StateGraph<AgentState> prismStateGraph;
 
-    public QueryController(StateGraph<AgentState> oracleStateGraph) {
-        this.oracleStateGraph = oracleStateGraph;
+    public QueryController(StateGraph<AgentState> prismStateGraph) {
+        this.prismStateGraph = prismStateGraph;
     }
 
     @PostMapping("/query")
-    public ResponseEntity<OracleResponse> query(@RequestBody QueryRequest request) throws Exception {
+    public ResponseEntity<PrismResponse> query(@RequestBody QueryRequest request) throws Exception {
         String sessionId = (request.sessionId() != null && !request.sessionId().isBlank())
                 ? request.sessionId()
                 : UUID.randomUUID().toString();
@@ -47,19 +47,19 @@ public class QueryController {
         initialState.put("critiqueIssues", List.of());
 
         // Compile and invoke the graph
-        var compiledGraph = oracleStateGraph.compile();
+        var compiledGraph = prismStateGraph.compile();
         var result = compiledGraph.invoke(initialState);
 
         // Extract final state (API may return Optional or Map.Entry depending on version)
         AgentState finalState = extractState(result);
 
-        OracleResponse response = buildResponse(sessionId, finalState);
+        PrismResponse response = buildResponse(sessionId, finalState);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/health")
     public ResponseEntity<Map<String, String>> health() {
-        return ResponseEntity.ok(Map.of("status", "ok", "service", "ORACLE RAG"));
+        return ResponseEntity.ok(Map.of("status", "ok", "service", "PRISM RAG"));
     }
 
     // ── State extraction (version-safe helper) ─────────────────────────────
@@ -81,7 +81,7 @@ public class QueryController {
     // ── Response builder ───────────────────────────────────────────────────
 
     @SuppressWarnings("unchecked")
-    private OracleResponse buildResponse(String sessionId, AgentState state) {
+    private PrismResponse buildResponse(String sessionId, AgentState state) {
         String answer = state.<String>value("finalAnswer")
                 .or(() -> state.<String>value("rawAnswer"))
                 .orElse("No answer generated.");
@@ -99,7 +99,7 @@ public class QueryController {
 
         boolean critiquePassed = state.<Boolean>value("critiquePassed").orElse(false);
 
-        return new OracleResponse(sessionId, answer, provenance, trace,
+        return new PrismResponse(sessionId, answer, provenance, trace,
                 confidence, contradictions, critiquePassed);
     }
 

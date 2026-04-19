@@ -1,4 +1,4 @@
-"""ORACLE System Architecture Diagram"""
+"""PRISM System Architecture Diagram"""
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
@@ -49,7 +49,7 @@ def arrow(ax, x1, y1, x2, y2, label='', color='#555555', style='->', lw=1.5):
                 fontsize=7, color=color, style='italic', zorder=6)
 
 # ── Title ─────────────────────────────────────────────────────────────────────
-ax.text(10, 13.5, 'ORACLE — Multi-Agent RAG System Architecture',
+ax.text(10, 13.5, 'PRISM — Multi-Agent RAG System Architecture',
         ha='center', va='center', fontsize=16, fontweight='bold', color='#222222')
 
 # ── Client ────────────────────────────────────────────────────────────────────
@@ -61,7 +61,7 @@ group_box(ax, 3.0, 5.5, 8.5, 7.5, 'Spring Boot Application  :8080', color='#6DB3
 box(ax, 3.4, 11.5, 2.8, 1.0, 'QueryController', 'POST /api/query', color=C_SPRING, fontsize=9)
 box(ax, 6.6, 11.5, 2.8, 1.0, 'IngestController', 'POST /api/ingest/*', color=C_SPRING, fontsize=9)
 
-box(ax, 3.4, 10.0, 2.8, 1.0, 'OracleGraph', 'LangGraph4J StateGraph', color='#3A7D3A', fontsize=9)
+box(ax, 3.4, 10.0, 2.8, 1.0, 'PrismGraph', 'LangGraph4J StateGraph', color='#3A7D3A', fontsize=9)
 box(ax, 6.6, 10.0, 2.8, 1.0, 'Ingestion Pipeline', 'Parser→Chunker→Indexer', color='#3A7D3A', fontsize=9)
 
 # ── Agent Pipeline ─────────────────────────────────────────────────────────────
@@ -97,13 +97,13 @@ group_box(ax, 12.0, 3.5, 7.5, 9.5, 'Storage & External Services', color='#9B59B6
 box(ax, 12.3, 11.5, 3.0, 1.0, 'Groq API', 'llama-3.3-70b-versatile', color=C_EXTERNAL, fontsize=9)
 box(ax, 15.7, 11.5, 3.0, 1.0, 'ONNX Embeddings', 'all-MiniLM-L6-v2 (local)', color='#7D3C98', fontsize=9)
 
-box(ax, 12.3, 9.8, 3.0, 1.2, 'ChromaDB  :8000', 'oracle_documents\noracle_episodic', color=C_STORAGE, fontsize=9)
+box(ax, 12.3, 9.8, 3.0, 1.2, 'ChromaDB  :8000', 'prism_documents\nprism_episodic', color=C_STORAGE, fontsize=9)
 box(ax, 15.7, 9.8, 3.0, 1.2, 'Lucene Index', './lucene-index/\n(BM25 inverted)', color=C_STORAGE, fontsize=9)
 
-box(ax, 12.3, 8.0, 3.0, 1.2, 'SQLite', 'oracle-semantic.db\nentity-fact store', color=C_STORAGE, fontsize=9)
+box(ax, 12.3, 8.0, 3.0, 1.2, 'SQLite', 'prism-semantic.db\nentity-fact store', color=C_STORAGE, fontsize=9)
 box(ax, 15.7, 8.0, 3.0, 1.2, 'Working Memory', 'ConcurrentHashMap\nsession store', color=C_MEM, fontsize=9)
 
-box(ax, 12.3, 5.5, 6.4, 1.5, 'Spring Boot :8080', 'OracleConfig: ChatModel + EmbeddingModel + RestTemplate', color='#2E6DA4', fontsize=9)
+box(ax, 12.3, 5.5, 6.4, 1.5, 'Spring Boot :8080', 'PrismConfig: ChatModel + EmbeddingModel + RestTemplate', color='#2E6DA4', fontsize=9)
 
 # ── Arrows: Client → Controllers ─────────────────────────────────────────────
 arrow(ax, 2.6, 11.1, 3.4, 11.9, 'POST /api/query', color=C_CLIENT, lw=2)

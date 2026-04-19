@@ -13,8 +13,8 @@
 	<groupId>com.multiagentrag</groupId>
 	<artifactId>multiagentrag</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>ORACLE — Multi-Agent RAG</name>
-	<description>Orchestrated Reasoning And Contextual Learning Engine</description>
+	<name>PRISM — Multi-Agent RAG</name>
+	<description>Provenance-aware Retrieval with Intelligent Synthesis &amp; Memory</description>
 
 	<properties>
 		<java.version>21</java.version>

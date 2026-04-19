@@ -24,7 +24,7 @@ public class VectorStore {
     private final EmbeddingModel embeddingModel;
     private final ObjectMapper objectMapper;
 
-    @Value("${oracle.chroma.url}")
+    @Value("${prism.chroma.url}")
     private String chromaUrl;
 
     // Cache collection UUIDs to avoid repeated lookups

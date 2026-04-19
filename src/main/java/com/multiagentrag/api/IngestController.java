@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Ingestion endpoints — add documents to the ORACLE knowledge base.
+ * Ingestion endpoints — add documents to the PRISM knowledge base.
  *
  * POST /api/ingest/file   — upload a file (PDF, DOCX, HTML, TXT, MD, …)
  * POST /api/ingest/text   — ingest raw text directly

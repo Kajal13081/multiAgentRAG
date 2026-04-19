@@ -13,11 +13,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Node 5 — ContradictionDetectorNode (UNIQUE to ORACLE)
+ * Node 5 — ContradictionDetectorNode (UNIQUE to PRISM)
  *
  * Compares retrieved chunks pairwise and surfaces factual contradictions.
  * Most RAG systems ignore conflicting information and silently concatenate chunks.
- * ORACLE surfaces conflicts explicitly so the user knows when sources disagree.
+ * PRISM surfaces conflicts explicitly so the user knows when sources disagree.
  *
  * To limit LLM calls, only the top pairs by score are compared (max 6 pairs).
  */

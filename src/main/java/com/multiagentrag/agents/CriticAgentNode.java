@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Node 7 — CriticAgentNode (UNIQUE to ORACLE)
+ * Node 7 — CriticAgentNode (UNIQUE to PRISM)
  *
  * Verifies the generated answer against retrieved chunks:
  *   - Are all major claims supported by the context?
@@ -30,7 +30,7 @@ public class CriticAgentNode {
     private final ChatModel llm;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    @Value("${oracle.critic.max-retries:2}")
+    @Value("${prism.critic.max-retries:2}")
     private int maxRetries;
 
     public CriticAgentNode(ChatModel llm) {

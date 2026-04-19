@@ -18,7 +18,7 @@ import java.util.*;
 @Component
 public class SemanticMemory {
 
-    @Value("${oracle.sqlite.db-path}")
+    @Value("${prism.sqlite.db-path}")
     private String dbPath;
 
     private Connection connection;

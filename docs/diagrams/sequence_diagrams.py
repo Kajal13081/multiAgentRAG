@@ -1,4 +1,4 @@
-"""ORACLE Sequence Diagrams — Ingest, Full Query Pipeline, Critic Retry"""
+"""PRISM Sequence Diagrams — Ingest, Full Query Pipeline, Critic Retry"""
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
@@ -174,7 +174,7 @@ draw_sequence(ax2,
         {'from':'Explain','to':'MemConsol','label':'state: {provenanceChain, confidence}  →  node 9'},
         {'from':'MemConsol','to':'MemConsol','label':'WorkingMemory + EpisodicMemory + SemanticMemory','self':True},
         {'from':'MemConsol','to':'QueryCtrl','label':'final AgentState','return':True},
-        {'from':'QueryCtrl','to':'Client','label':'OracleResponse {answer, provenance, trace, confidence}','return':True},
+        {'from':'QueryCtrl','to':'Client','label':'PrismResponse {answer, provenance, trace, confidence}','return':True},
     ],
     22, 16
 )
@@ -190,30 +190,30 @@ fig3, ax3 = plt.subplots(figsize=(14, 10))
 draw_sequence(ax3,
     'Sequence: Critic Retry Loop (Self-Critique)',
     [
-        {'name': 'OracleGraph',  'color': '#2C3E50'},
+        {'name': 'PrismGraph',  'color': '#2C3E50'},
         {'name': 'SynthesisAgent','color': '#E8A838'},
         {'name': 'CriticAgent',  'color': '#C0392B'},
         {'name': 'Groq LLM',     'color': '#E74C3C'},
     ],
     [
-        {'from':'OracleGraph','to':'SynthesisAgent','label':'execute(state)  retryCount=0'},
+        {'from':'PrismGraph','to':'SynthesisAgent','label':'execute(state)  retryCount=0'},
         {'from':'SynthesisAgent','to':'Groq LLM','label':'generate answer from context + [DOC-x] tags'},
         {'from':'Groq LLM','to':'SynthesisAgent','label':'rawAnswer (may contain hallucinations)','return':True},
-        {'from':'SynthesisAgent','to':'OracleGraph','label':'{rawAnswer}','return':True},
-        {'from':'OracleGraph','to':'CriticAgent','label':'execute(state)  retryCount=0'},
+        {'from':'SynthesisAgent','to':'PrismGraph','label':'{rawAnswer}','return':True},
+        {'from':'PrismGraph','to':'CriticAgent','label':'execute(state)  retryCount=0'},
         {'from':'CriticAgent','to':'Groq LLM','label':'verify: is every claim grounded in fusedChunks?'},
         {'from':'Groq LLM','to':'CriticAgent','label':'{passed:false, issues:["claim X unsupported"]}','return':True},
-        {'from':'CriticAgent','to':'OracleGraph','label':'{critiquePassed:false, retryCount:1}','return':True},
-        {'at':'OracleGraph','note':True,'label':'Conditional edge: critiquePassed=false → route back to SynthesisAgent','note_color':'#FFF9C4','from':'OracleGraph','to':'OracleGraph'},
-        {'from':'OracleGraph','to':'SynthesisAgent','label':'execute(state)  retryCount=1  +  critiqueIssues in prompt'},
+        {'from':'CriticAgent','to':'PrismGraph','label':'{critiquePassed:false, retryCount:1}','return':True},
+        {'at':'PrismGraph','note':True,'label':'Conditional edge: critiquePassed=false → route back to SynthesisAgent','note_color':'#FFF9C4','from':'PrismGraph','to':'PrismGraph'},
+        {'from':'PrismGraph','to':'SynthesisAgent','label':'execute(state)  retryCount=1  +  critiqueIssues in prompt'},
         {'from':'SynthesisAgent','to':'Groq LLM','label':'improved prompt: fix listed issues'},
         {'from':'Groq LLM','to':'SynthesisAgent','label':'grounded answer with citations','return':True},
-        {'from':'SynthesisAgent','to':'OracleGraph','label':'{rawAnswer (improved)}','return':True},
-        {'from':'OracleGraph','to':'CriticAgent','label':'execute(state)  retryCount=1'},
+        {'from':'SynthesisAgent','to':'PrismGraph','label':'{rawAnswer (improved)}','return':True},
+        {'from':'PrismGraph','to':'CriticAgent','label':'execute(state)  retryCount=1'},
         {'from':'CriticAgent','to':'Groq LLM','label':'verify grounding again'},
         {'from':'Groq LLM','to':'CriticAgent','label':'{passed:true, issues:[]}','return':True},
-        {'from':'CriticAgent','to':'OracleGraph','label':'{critiquePassed:true, retryCount:2}','return':True},
-        {'at':'OracleGraph','note':True,'label':'Conditional edge: critiquePassed=true → route to ExplainabilityAgent','note_color':'#E8F8E8','from':'OracleGraph','to':'OracleGraph'},
+        {'from':'CriticAgent','to':'PrismGraph','label':'{critiquePassed:true, retryCount:2}','return':True},
+        {'at':'PrismGraph','note':True,'label':'Conditional edge: critiquePassed=true → route to ExplainabilityAgent','note_color':'#E8F8E8','from':'PrismGraph','to':'PrismGraph'},
     ],
     14, 10
 )

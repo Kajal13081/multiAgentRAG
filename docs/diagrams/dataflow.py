@@ -1,4 +1,4 @@
-"""ORACLE Data Flow Diagram"""
+"""PRISM Data Flow Diagram"""
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
@@ -9,7 +9,7 @@ ax.set_ylim(0, 15)
 ax.axis('off')
 fig.patch.set_facecolor('#F0F2F5')
 
-ax.text(11, 14.6, 'ORACLE — Data Flow Diagram', ha='center', va='center',
+ax.text(11, 14.6, 'PRISM — Data Flow Diagram', ha='center', va='center',
         fontsize=16, fontweight='bold', color='#2C3E50')
 ax.text(11, 14.1, 'Ingestion Path (top)  ·  Query Path (bottom)', ha='center',
         va='center', fontsize=10, color='#666666', style='italic')
@@ -106,7 +106,7 @@ node(ax, 13.2, 11.0, 2.8, 1.0, 'ONNX Embedder', '#7D3C98', 'all-MiniLM-L6-v2\n38
 arr(ax, 12.6, 10.4, 13.2, 11.3, 'chunk text', '#7D3C98')
 
 # ChromaDB
-node(ax, 13.2, 9.0, 2.8, 1.5, 'ChromaDB', C_STORE, 'oracle_documents\nHNSW index', shape='cylinder')
+node(ax, 13.2, 9.0, 2.8, 1.5, 'ChromaDB', C_STORE, 'prism_documents\nHNSW index', shape='cylinder')
 arr(ax, 14.6, 11.0, 14.6, 10.5, 'float[384]', '#7D3C98')
 arr(ax, 12.6, 10.2, 13.2, 9.8, 'upsert(id,\nembed,meta)', C_STORE)
 
@@ -197,7 +197,7 @@ arr(ax, 15.4, 2.0, 15.4, 1.4, 'store episode', C_STORE)
 arr(ax, 16.8, 2.5, 18.0, 1.9, 'storeFact()', C_STORE)
 
 # Final output
-node(ax, 19.5, 4.0, 2.2, 1.2, 'OracleResponse', C_OUT,
+node(ax, 19.5, 4.0, 2.2, 1.2, 'PrismResponse', C_OUT,
      '{answer\nprovenance\ntrace\nconfidence}', fontsize=8)
 arr(ax, 16.8, 4.6, 19.5, 4.6, '', C_OUT)
 

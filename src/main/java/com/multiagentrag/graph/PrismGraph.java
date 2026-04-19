@@ -13,7 +13,7 @@ import static org.bsc.langgraph4j.action.AsyncEdgeAction.edge_async;
 import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
 
 /**
- * ORACLE LangGraph4J StateGraph definition.
+ * PRISM LangGraph4J StateGraph definition.
  *
  * Full flow:
  *
@@ -32,12 +32,9 @@ import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
  *     → explainabilityAgent (provenance chain + reasoning trace)
  *     → memoryConsolidator  (store to working + episodic + semantic memory)
  *     → END
- *
- * NOTE: If you encounter API changes between LangGraph4J versions, refer to
- * https://github.com/bsorrentino/langgraph4j for the exact method signatures.
  */
 @Configuration
-public class OracleGraph {
+public class PrismGraph {
 
     private final QueryAnalyzerNode queryAnalyzerNode;
     private final MemoryCheckerNode memoryCheckerNode;
@@ -49,15 +46,15 @@ public class OracleGraph {
     private final ExplainabilityAgentNode explainabilityAgentNode;
     private final MemoryConsolidatorNode memoryConsolidatorNode;
 
-    public OracleGraph(QueryAnalyzerNode queryAnalyzerNode,
-                       MemoryCheckerNode memoryCheckerNode,
-                       StrategyPlannerNode strategyPlannerNode,
-                       SemanticRetrieverNode semanticRetrieverNode,
-                       ContradictionDetectorNode contradictionDetectorNode,
-                       SynthesisAgentNode synthesisAgentNode,
-                       CriticAgentNode criticAgentNode,
-                       ExplainabilityAgentNode explainabilityAgentNode,
-                       MemoryConsolidatorNode memoryConsolidatorNode) {
+    public PrismGraph(QueryAnalyzerNode queryAnalyzerNode,
+                      MemoryCheckerNode memoryCheckerNode,
+                      StrategyPlannerNode strategyPlannerNode,
+                      SemanticRetrieverNode semanticRetrieverNode,
+                      ContradictionDetectorNode contradictionDetectorNode,
+                      SynthesisAgentNode synthesisAgentNode,
+                      CriticAgentNode criticAgentNode,
+                      ExplainabilityAgentNode explainabilityAgentNode,
+                      MemoryConsolidatorNode memoryConsolidatorNode) {
         this.queryAnalyzerNode = queryAnalyzerNode;
         this.memoryCheckerNode = memoryCheckerNode;
         this.strategyPlannerNode = strategyPlannerNode;
@@ -70,7 +67,7 @@ public class OracleGraph {
     }
 
     @Bean
-    public StateGraph<AgentState> oracleStateGraph() throws Exception {
+    public StateGraph<AgentState> prismStateGraph() throws Exception {
         return new StateGraph<>(AgentState::new)
 
                 // ── Node registrations ──────────────────────────────────────

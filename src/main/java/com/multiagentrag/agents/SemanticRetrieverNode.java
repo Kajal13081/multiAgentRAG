@@ -30,10 +30,10 @@ public class SemanticRetrieverNode {
     private final LuceneRetriever luceneRetriever;
     private final HybridRetriever hybridRetriever;
 
-    @Value("${oracle.chroma.documents-collection}")
+    @Value("${prism.chroma.documents-collection}")
     private String documentsCollection;
 
-    @Value("${oracle.retrieval.top-k:5}")
+    @Value("${prism.retrieval.top-k:5}")
     private int topK;
 
     public SemanticRetrieverNode(VectorStore vectorStore,

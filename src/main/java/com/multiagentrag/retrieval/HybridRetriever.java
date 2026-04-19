@@ -19,13 +19,13 @@ public class HybridRetriever {
     private final VectorStore vectorStore;
     private final LuceneRetriever luceneRetriever;
 
-    @Value("${oracle.retrieval.rrf-k:60}")
+    @Value("${prism.retrieval.rrf-k:60}")
     private int rrfK;
 
-    @Value("${oracle.retrieval.top-k:5}")
+    @Value("${prism.retrieval.top-k:5}")
     private int topK;
 
-    @Value("${oracle.chroma.documents-collection}")
+    @Value("${prism.chroma.documents-collection}")
     private String documentsCollection;
 
     public HybridRetriever(VectorStore vectorStore, LuceneRetriever luceneRetriever) {

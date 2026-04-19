@@ -7,7 +7,7 @@ import java.util.Map;
  * The structured response returned by POST /api/query.
  * Includes the final answer, provenance chain, reasoning trace, and any contradictions found.
  */
-public record OracleResponse(
+public record PrismResponse(
         String sessionId,
         String answer,
         List<ProvenanceClaim> provenanceChain,

@@ -1,4 +1,4 @@
-"""ORACLE UML Class Diagram"""
+"""PRISM UML Class Diagram"""
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
@@ -66,33 +66,33 @@ def arrow_line(ax, x1, y1, x2, y2, style='->', color=C_ARROW, lw=1.2, label='', 
         mx, my = (x1+x2)/2, (y1+y2)/2
         ax.text(mx+0.05, my, label, fontsize=6, color=color, style='italic', zorder=6)
 
-ax.text(13, 17.6, 'ORACLE — UML Class Diagram', ha='center', va='center',
+ax.text(13, 17.6, 'PRISM — UML Class Diagram', ha='center', va='center',
         fontsize=15, fontweight='bold', color='#2C3E50')
 
 # ── Classes ───────────────────────────────────────────────────────────────────
 
 # QueryController
 uml_class(ax, 0.2, 12.5, 3.8, '«Controller»\nQueryController',
-    [' -oracleStateGraph: StateGraph', ' -objectMapper: ObjectMapper'],
+    [' -prismStateGraph: StateGraph', ' -objectMapper: ObjectMapper'],
     [' +query(req): ResponseEntity', ' +health(): ResponseEntity',
-     ' -extractState(obj): AgentState', ' -buildResponse(): OracleResponse'])
+     ' -extractState(obj): AgentState', ' -buildResponse(): PrismResponse'])
 
 # IngestController
 uml_class(ax, 0.2, 7.8, 3.8, '«Controller»\nIngestController',
     [' -indexer: Indexer'],
     [' +ingestFile(file,id): ResponseEntity', ' +ingestText(req): ResponseEntity'])
 
-# OracleConfig
-uml_class(ax, 0.2, 4.5, 3.8, '«Configuration»\nOracleConfig',
+# PrismConfig
+uml_class(ax, 0.2, 4.5, 3.8, '«Configuration»\nPrismConfig',
     [' -groqApiKey: String', ' -groqBaseUrl: String', ' -groqModel: String'],
     [' +chatLanguageModel(): ChatModel', ' +embeddingModel(): EmbeddingModel',
      ' +restTemplate(): RestTemplate'])
 
-# OracleGraph
-uml_class(ax, 4.4, 14.5, 3.8, '«Configuration»\nOracleGraph',
+# PrismGraph
+uml_class(ax, 4.4, 14.5, 3.8, '«Configuration»\nPrismGraph',
     [' -queryAnalyzerNode', ' -memoryCheckerNode', ' -strategyPlannerNode',
      ' -semanticRetrieverNode', ' -criticAgentNode'],
-    [' +oracleStateGraph(): StateGraph'])
+    [' +prismStateGraph(): StateGraph'])
 
 # VectorStore
 uml_class(ax, 4.4, 10.5, 3.8, '«Component»\nVectorStore',
@@ -155,8 +155,8 @@ uml_class(ax, 13.2, 7.0, 3.8, '«record»\nProvenanceClaim',
      ' +confidence: double'],
     [])
 
-# OracleResponse
-uml_class(ax, 13.2, 3.5, 3.8, '«record»\nOracleResponse',
+# PrismResponse
+uml_class(ax, 13.2, 3.5, 3.8, '«record»\nPrismResponse',
     [' +sessionId: String', ' +answer: String',
      ' +provenanceChain: List<ProvenanceClaim>',
      ' +reasoningTrace: Map', ' +confidence: double',
@@ -190,9 +190,9 @@ uml_class(ax, 22.4, 11.5, 3.3, '«Component»\nDocumentParser',
     [' +parse(stream, filename): String'])
 
 # ── Relationships ─────────────────────────────────────────────────────────────
-# QueryController → OracleGraph
+# QueryController → PrismGraph
 arrow_line(ax, 2.1, 14.5, 6.3, 15.6, color=C_COMPOSE, label='uses')
-# QueryController → OracleResponse
+# QueryController → PrismResponse
 arrow_line(ax, 4.0, 13.5, 13.2, 12.5, color=C_USE, dashed=True, label='returns')
 # IngestController → Indexer
 arrow_line(ax, 2.1, 9.5, 10.7, 6.2, color=C_COMPOSE, label='uses')
@@ -208,9 +208,9 @@ arrow_line(ax, 10.7, 5.5, 8.2, 12.0, color=C_COMPOSE, dashed=True)
 arrow_line(ax, 10.7, 5.2, 8.2, 8.5, color=C_COMPOSE, dashed=True)
 # Indexer → Chunker
 arrow_line(ax, 12.6, 5.5, 22.4, 15.5, color=C_COMPOSE, dashed=True, label='uses')
-# OracleResponse → ProvenanceClaim
+# PrismResponse → ProvenanceClaim
 arrow_line(ax, 15.1, 5.5, 15.1, 9.0, color=C_COMPOSE, label='contains')
-# OracleResponse → Contradiction
+# PrismResponse → Contradiction
 arrow_line(ax, 16.0, 5.5, 15.8, 10.0, color=C_COMPOSE)
 # ProvenanceClaim → ChunkResult
 arrow_line(ax, 15.1, 9.0, 15.1, 14.0, color=C_COMPOSE, label='contains')

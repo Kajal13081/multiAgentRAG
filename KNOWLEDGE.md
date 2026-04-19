@@ -1,6 +1,6 @@
-# ORACLE — Multi-Agent RAG: Technical Knowledge Base
+# PRISM — Multi-Agent RAG: Technical Knowledge Base
 
-> **ORACLE** = Orchestrated Reasoning And Contextual Learning Engine
+> **PRISM** = Provenance-aware Retrieval with Intelligent Synthesis & Memory
 > Use this document to revise the full system before a technical interview.
 
 ---
@@ -27,7 +27,7 @@
 
 ## 1. Project Overview
 
-ORACLE is a domain-agnostic multi-agent Retrieval-Augmented Generation (RAG) system that transforms a document knowledge base into a conversational question-answering engine. Unlike naive RAG pipelines that simply retrieve and generate, ORACLE chains nine specialized AI agents — orchestrated by a directed graph — to classify intent, retrieve from multiple indexes, detect contradictions across sources, generate cited answers, self-critique for hallucinations, and consolidate knowledge across sessions. It is designed for enterprise knowledge workers who need trustworthy, auditable AI answers backed by source documents: every answer sentence is tagged with its origin document, a confidence score is computed, conflicting sources are surfaced explicitly, and a full reasoning trace is returned with every response.
+PRISM is a domain-agnostic multi-agent Retrieval-Augmented Generation (RAG) system that transforms a document knowledge base into a conversational question-answering engine. Unlike naive RAG pipelines that simply retrieve and generate, PRISM chains nine specialized AI agents — orchestrated by a directed graph — to classify intent, retrieve from multiple indexes, detect contradictions across sources, generate cited answers, self-critique for hallucinations, and consolidate knowledge across sessions. It is designed for enterprise knowledge workers who need trustworthy, auditable AI answers backed by source documents: every answer sentence is tagged with its origin document, a confidence score is computed, conflicting sources are surfaced explicitly, and a full reasoning trace is returned with every response.
 
 **Key differentiators:** Contradiction detection between retrieved chunks · Self-critique retry loop · Three-tier memory (working/episodic/semantic) · Provenance chain linking every claim to its source · Structured explainability trace.
 
@@ -67,7 +67,7 @@ flowchart TD
     subgraph SpringBoot["Spring Boot Application :8080"]
         QC["QueryController\nPOST /api/query"]
         IC["IngestController\nPOST /api/ingest/*"]
-        OG["OracleGraph\n(LangGraph4J StateGraph)"]
+        OG["PrismGraph\n(LangGraph4J StateGraph)"]
         IP["Ingestion Pipeline\nParser → Chunker → Indexer"]
     end
 
@@ -86,7 +86,7 @@ flowchart TD
     subgraph Storage["External Storage"]
         Chroma[("ChromaDB :8000\nVector Store")]
         Lucene[("Lucene Index\n(local filesystem)")]
-        SQLite[("SQLite\noracle-semantic.db")]
+        SQLite[("SQLite\nprism-semantic.db")]
         WM["Working Memory\n(ConcurrentHashMap)"]
     end
 
@@ -115,15 +115,15 @@ flowchart TD
 
 | Component | Responsibility |
 |---|---|
-| `QueryController` | REST entry point for queries; compiles the graph, injects initial state, returns `OracleResponse` |
+| `QueryController` | REST entry point for queries; compiles the graph, injects initial state, returns `PrismResponse` |
 | `IngestController` | REST entry point for document ingestion; delegates to `Indexer` |
-| `OracleGraph` | Defines the LangGraph4J `StateGraph` — nodes, edges, and conditional routing |
+| `PrismGraph` | Defines the LangGraph4J `StateGraph` — nodes, edges, and conditional routing |
 | Agent nodes (×9) | Each is a Spring `@Component` implementing one reasoning step; reads/writes `AgentState` |
 | `VectorStore` | ChromaDB REST client; embeds text on write, returns ranked `ChunkResult` list on query |
 | `LuceneRetriever` | Apache Lucene BM25 index; exact-keyword search complement to vector search |
 | `HybridRetriever` | Fuses semantic + keyword ranked lists via Reciprocal Rank Fusion (RRF) |
 | `WorkingMemory` | In-process `ConcurrentHashMap`; session-scoped turn history with keyword-overlap recall |
-| `EpisodicMemory` | ChromaDB collection `oracle_episodic`; semantic recall across sessions |
+| `EpisodicMemory` | ChromaDB collection `prism_episodic`; semantic recall across sessions |
 | `SemanticMemory` | SQLite; stores extracted entity→fact pairs for long-term enrichment |
 | `Chunker` | Splits documents into overlapping 1200-char chunks with 200-char overlap |
 | `DocumentParser` | Apache Tika wrapper; detects MIME type and extracts plain text from any file |
@@ -132,7 +132,7 @@ flowchart TD
 
 **Ingest flow:** `Client → IngestController → Indexer → [DocumentParser → Chunker] → VectorStore (ChromaDB) + LuceneRetriever`
 
-**Query flow:** `Client → QueryController → OracleGraph.compile().invoke(state) → 9-node agent pipeline → OracleResponse`
+**Query flow:** `Client → QueryController → PrismGraph.compile().invoke(state) → 9-node agent pipeline → PrismResponse`
 
 ### 3.4 Deployment Topology
 
@@ -141,7 +141,7 @@ flowchart TD
 ├── Spring Boot JVM (port 8080)      ← our app
 ├── ChromaDB Python process (port 8000)  ← vector DB
 ├── Lucene index (./lucene-index/)   ← filesystem
-└── SQLite file (./oracle-semantic.db)  ← filesystem
+└── SQLite file (./prism-semantic.db)  ← filesystem
 
 [External]
 └── Groq API (api.groq.com)          ← LLM inference
@@ -157,12 +157,12 @@ flowchart TD
 com.multiagentrag/
 ├── MultiagentragApplication.java   Spring Boot entry point (@SpringBootApplication)
 ├── config/
-│   └── OracleConfig.java           @Beans: ChatModel, EmbeddingModel, RestTemplate
+│   └── PrismConfig.java           @Beans: ChatModel, EmbeddingModel, RestTemplate
 ├── model/
 │   ├── ChunkResult.java            record (Serializable): retrieved chunk + metadata
 │   ├── Contradiction.java          record (Serializable): two conflicting claims
 │   ├── ProvenanceClaim.java        record (Serializable): sentence → source chunks
-│   └── OracleResponse.java         record: full API response shape
+│   └── PrismResponse.java         record: full API response shape
 ├── agents/
 │   ├── QueryAnalyzerNode.java      Node 1: intent classification + sub-query decomposition
 │   ├── MemoryCheckerNode.java      Node 2: cache check (working + episodic)
@@ -174,14 +174,14 @@ com.multiagentrag/
 │   ├── ExplainabilityAgentNode.java    Node 8: provenance chain + confidence + trace
 │   └── MemoryConsolidatorNode.java     Node 9: write to all three memory tiers
 ├── graph/
-│   └── OracleGraph.java            @Bean StateGraph with nodes, edges, conditional routing
+│   └── PrismGraph.java            @Bean StateGraph with nodes, edges, conditional routing
 ├── retrieval/
 │   ├── VectorStore.java            ChromaDB REST client (embed-on-write, v2 API)
 │   ├── LuceneRetriever.java        Apache Lucene BM25 index + search
 │   └── HybridRetriever.java        RRF fusion of semantic + keyword results
 ├── memory/
 │   ├── WorkingMemory.java          ConcurrentHashMap session store
-│   ├── EpisodicMemory.java         ChromaDB oracle_episodic collection
+│   ├── EpisodicMemory.java         ChromaDB prism_episodic collection
 │   └── SemanticMemory.java         SQLite entity-fact store
 ├── ingestion/
 │   ├── DocumentParser.java         Apache Tika MIME detection + text extraction
@@ -201,11 +201,11 @@ com.multiagentrag/
 ```mermaid
 classDiagram
     class QueryController {
-        -StateGraph~AgentState~ oracleStateGraph
-        +query(QueryRequest) ResponseEntity~OracleResponse~
+        -StateGraph~AgentState~ prismStateGraph
+        +query(QueryRequest) ResponseEntity~PrismResponse~
         +health() ResponseEntity~Map~
         -extractState(Object) AgentState
-        -buildResponse(String, AgentState) OracleResponse
+        -buildResponse(String, AgentState) PrismResponse
     }
 
     class IngestController {
@@ -214,11 +214,11 @@ classDiagram
         +ingestText(TextIngestRequest) ResponseEntity~IngestResponse~
     }
 
-    class OracleGraph {
-        +oracleStateGraph() StateGraph~AgentState~
+    class PrismGraph {
+        +prismStateGraph() StateGraph~AgentState~
     }
 
-    class OracleConfig {
+    class PrismConfig {
         +chatLanguageModel() ChatModel
         +embeddingModel() EmbeddingModel
         +restTemplate() RestTemplate
@@ -248,7 +248,7 @@ classDiagram
         +double confidence
     }
 
-    class OracleResponse {
+    class PrismResponse {
         +String sessionId
         +String answer
         +List~ProvenanceClaim~ provenanceChain
@@ -321,8 +321,8 @@ classDiagram
         +chunk(String) List~String~
     }
 
-    QueryController --> OracleGraph
-    QueryController --> OracleResponse
+    QueryController --> PrismGraph
+    QueryController --> PrismResponse
     IngestController --> Indexer
     Indexer --> VectorStore
     Indexer --> LuceneRetriever
@@ -330,8 +330,8 @@ classDiagram
     HybridRetriever --> VectorStore
     HybridRetriever --> LuceneRetriever
     EpisodicMemory --> VectorStore
-    OracleResponse --> ProvenanceClaim
-    OracleResponse --> Contradiction
+    PrismResponse --> ProvenanceClaim
+    PrismResponse --> Contradiction
     ProvenanceClaim --> ChunkResult
     Contradiction --> ChunkResult
 ```
@@ -363,7 +363,7 @@ classDiagram
 | **Factory** | `AgentState::new` passed to `StateGraph` | Graph constructs fresh state objects via constructor reference |
 | **Cache-Aside** | `VectorStore.collectionIdCache` | Collection UUIDs cached in-memory to avoid repeated ChromaDB lookups |
 | **Decorator** | `node_async()` / `edge_async()` wrappers | Synchronous node logic wrapped into async interface LangGraph4J requires |
-| **Builder** | `OpenAiChatModel.builder()` in `OracleConfig` | Fluent construction of the LLM client with all parameters |
+| **Builder** | `OpenAiChatModel.builder()` in `PrismConfig` | Fluent construction of the LLM client with all parameters |
 
 ---
 
@@ -371,13 +371,13 @@ classDiagram
 
 ### 5.1 Storage Overview
 
-ORACLE uses three distinct storage systems, each optimized for a different access pattern:
+PRISM uses three distinct storage systems, each optimized for a different access pattern:
 
 | Store | Technology | Data | Access Pattern |
 |---|---|---|---|
-| Document vectors | ChromaDB (`oracle_documents`) | Chunk embeddings + metadata | Write-once, read-many similarity search |
-| Episodic memory | ChromaDB (`oracle_episodic`) | Q&A pair embeddings | Write-on-answer, read-on-query |
-| Semantic facts | SQLite (`oracle-semantic.db`) | Entity → fact rows | Append-only write, entity-filter read |
+| Document vectors | ChromaDB (`prism_documents`) | Chunk embeddings + metadata | Write-once, read-many similarity search |
+| Episodic memory | ChromaDB (`prism_episodic`) | Q&A pair embeddings | Write-on-answer, read-on-query |
+| Semantic facts | SQLite (`prism-semantic.db`) | Entity → fact rows | Append-only write, entity-filter read |
 | Keyword index | Lucene (`./lucene-index/`) | Inverted BM25 index | Write-on-ingest, read-on-query |
 | Working memory | JVM heap (`ConcurrentHashMap`) | Session turn list | Write-on-turn, read-on-query |
 
@@ -441,7 +441,7 @@ CREATE INDEX IF NOT EXISTS idx_facts_entity ON facts(entity);
 
 ### 5.4 ChromaDB Collection Schemas
 
-**`oracle_documents`** — ingested document chunks:
+**`prism_documents`** — ingested document chunks:
 
 | Field | Type | Description |
 |---|---|---|
@@ -451,7 +451,7 @@ CREATE INDEX IF NOT EXISTS idx_facts_entity ON facts(entity);
 | `metadata.docId` | string | parent document ID |
 | `metadata.docName` | string | human-readable filename |
 
-**`oracle_episodic`** — past Q&A pairs:
+**`prism_episodic`** — past Q&A pairs:
 
 | Field | Type | Description |
 |---|---|---|
@@ -476,7 +476,7 @@ CREATE INDEX IF NOT EXISTS idx_facts_entity ON facts(entity);
 
 **Response `200`:**
 ```json
-{ "status": "ok", "service": "ORACLE RAG" }
+{ "status": "ok", "service": "PRISM RAG" }
 ```
 
 ---
@@ -543,7 +543,7 @@ CREATE INDEX IF NOT EXISTS idx_facts_entity ON facts(entity);
 | Path | `/api/query` |
 | Content-Type | `application/json` |
 | Auth | None |
-| Purpose | Run the full ORACLE agent pipeline against the knowledge base |
+| Purpose | Run the full PRISM agent pipeline against the knowledge base |
 
 **Request body:**
 ```json
@@ -631,7 +631,7 @@ sequenceDiagram
 sequenceDiagram
     participant C as Client
     participant QC as QueryController
-    participant G as OracleGraph
+    participant G as PrismGraph
     participant QA as QueryAnalyzer
     participant MC as MemoryChecker
     participant WM as WorkingMemory
@@ -645,7 +645,7 @@ sequenceDiagram
     WM-->>MC: Optional<String> (hit!)
     MC-->>G: {workingMemoryHit: true, finalAnswer}
     G-->>QC: AgentState (short-circuit, skip retrieval)
-    QC-->>C: OracleResponse (fast, no LLM calls for retrieval)
+    QC-->>C: PrismResponse (fast, no LLM calls for retrieval)
 ```
 
 ### 7.3 Query — Full Pipeline (Cache Miss)
@@ -655,7 +655,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant G as OracleGraph
+    participant G as PrismGraph
     participant QA as QueryAnalyzer
     participant MC as MemoryChecker
     participant SP as StrategyPlanner
@@ -686,7 +686,7 @@ sequenceDiagram
         Groq-->>CA: {passed: false, issues: [...]}
         G->>SA: retry with issue instructions
     end
-    G-->>C: OracleResponse
+    G-->>C: PrismResponse
 ```
 
 ### 7.4 Critic Retry Loop
@@ -695,7 +695,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant G as OracleGraph
+    participant G as PrismGraph
     participant SA as SynthesisAgent
     participant CA as CriticAgent
     participant Groq as Groq LLM
@@ -801,10 +801,10 @@ ExplainabilityAgentNode
     ▼
 MemoryConsolidatorNode
     ├── WorkingMemory.addTurn(sessionId, query, answer)
-    ├── EpisodicMemory.store()  →  ChromaDB oracle_episodic
+    ├── EpisodicMemory.store()  →  ChromaDB prism_episodic
     └── SemanticMemory.storeFact()  →  SQLite facts table
 
-[OUTPUT] OracleResponse {answer, provenanceChain, reasoningTrace, confidence, contradictions}
+[OUTPUT] PrismResponse {answer, provenanceChain, reasoningTrace, confidence, contradictions}
 ```
 
 ---
@@ -1080,7 +1080,7 @@ assertEquals("factual", result.get("queryIntent"));
 
 - **Graph-based agent orchestration**: using LangGraph4J gives explicit, debuggable control flow — conditional edges allow the critic retry loop and memory short-circuit without any if/else spaghetti in service code
 - **RRF fusion**: a well-known IR technique that doesn't require score normalization — you can combine BM25 and cosine similarity scores (which have incompatible ranges) without any scaling
-- **Pairwise contradiction detection**: most RAG systems silently concatenate conflicting chunks; ORACLE explicitly surfaces conflicts and passes them to synthesis so the LLM can acknowledge disagreement rather than arbitrarily choose one source
+- **Pairwise contradiction detection**: most RAG systems silently concatenate conflicting chunks; PRISM explicitly surfaces conflicts and passes them to synthesis so the LLM can acknowledge disagreement rather than arbitrarily choose one source
 - **Three-tier memory with different time horizons**: maps directly to human memory psychology (working → episodic → semantic); each tier is optimized for its access pattern
 - **Provenance chain via inline tags**: `[DOC-x]` tags parsed by regex are simpler and more reliable than asking the LLM to output structured JSON provenance — the LLM is good at tagging inline, not at producing consistent JSON structure
 

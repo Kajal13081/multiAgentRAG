@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * Node 8 — ExplainabilityAgentNode (UNIQUE to ORACLE)
+ * Node 8 — ExplainabilityAgentNode (UNIQUE to PRISM)
  *
  * Builds the full provenance chain and reasoning trace from the generated answer:
  *   - Parses [DOC-docId] inline tags to link claims to source chunks

@@ -1,4 +1,4 @@
-"""ORACLE Entity-Relationship Diagram"""
+"""PRISM Entity-Relationship Diagram"""
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
@@ -9,7 +9,7 @@ ax.set_ylim(0, 13)
 ax.axis('off')
 fig.patch.set_facecolor('#F5F6FA')
 
-ax.text(11, 12.6, 'ORACLE — Entity Relationship Diagram', ha='center', va='center',
+ax.text(11, 12.6, 'PRISM — Entity Relationship Diagram', ha='center', va='center',
         fontsize=15, fontweight='bold', color='#2C3E50')
 
 C_CHROMA = '#8E44AD'
@@ -98,7 +98,7 @@ def rel_arrow(ax, x1, y1, x2, y2, label='', card_left='1', card_right='*'):
             fontsize=8, color='#C0392B', fontweight='bold', zorder=6)
 
 # ── ChromaDB Documents ────────────────────────────────────────────────────────
-er_table(ax, 0.5, 6.0, 5.5, 'CHROMA_DOCUMENTS', '▶ ChromaDB  oracle_documents',
+er_table(ax, 0.5, 6.0, 5.5, 'CHROMA_DOCUMENTS', '▶ ChromaDB  prism_documents',
     [('id',         'String',   'PK'),
      ('embedding',  'float[384]',''),
      ('document',   'text',     ''),
@@ -107,7 +107,7 @@ er_table(ax, 0.5, 6.0, 5.5, 'CHROMA_DOCUMENTS', '▶ ChromaDB  oracle_documents'
     ], C_CHROMA)
 
 # ── ChromaDB Episodic ─────────────────────────────────────────────────────────
-er_table(ax, 0.5, 1.2, 5.5, 'CHROMA_EPISODIC', '▶ ChromaDB  oracle_episodic',
+er_table(ax, 0.5, 1.2, 5.5, 'CHROMA_EPISODIC', '▶ ChromaDB  prism_episodic',
     [('id',         'String',   'PK'),
      ('embedding',  'float[384]',''),
      ('document',   'text',     ''),
@@ -116,7 +116,7 @@ er_table(ax, 0.5, 1.2, 5.5, 'CHROMA_EPISODIC', '▶ ChromaDB  oracle_episodic',
     ], C_CHROMA)
 
 # ── SQLite Facts ──────────────────────────────────────────────────────────────
-er_table(ax, 7.5, 6.0, 5.5, 'SQLITE_FACTS', '▶ SQLite  oracle-semantic.db',
+er_table(ax, 7.5, 6.0, 5.5, 'SQLITE_FACTS', '▶ SQLite  prism-semantic.db',
     [('id',           'TEXT',   'PK'),
      ('entity',       'TEXT',   ''),
      ('fact',         'TEXT',   ''),

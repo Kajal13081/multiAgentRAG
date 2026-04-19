@@ -18,10 +18,10 @@ public class EpisodicMemory {
 
     private final VectorStore vectorStore;
 
-    @Value("${oracle.chroma.episodic-collection}")
+    @Value("${prism.chroma.episodic-collection}")
     private String episodicCollection;
 
-    @Value("${oracle.retrieval.top-k:5}")
+    @Value("${prism.retrieval.top-k:5}")
     private int topK;
 
     public EpisodicMemory(VectorStore vectorStore) {

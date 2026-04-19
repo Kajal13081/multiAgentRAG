@@ -23,7 +23,9 @@
       "Bash(python docs/diagrams/class_diagram.py)",
       "Bash(python docs/diagrams/er_diagram.py)",
       "Bash(python docs/diagrams/sequence_diagrams.py)",
-      "Bash(python docs/diagrams/dataflow.py)"
+      "Bash(python docs/diagrams/dataflow.py)",
+      "Bash(powershell.exe -Command \"Stop-Process -Id 34820 -Force\")",
+      "Bash(python3 -m json.tool)"
     ]
   }
 }

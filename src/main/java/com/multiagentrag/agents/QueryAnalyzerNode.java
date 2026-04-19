@@ -32,7 +32,7 @@ public class QueryAnalyzerNode {
 
     public Map<String, Object> execute(AgentState state) {
         String query = state.<String>value("query").orElseThrow(() ->
-                new IllegalStateException("query is required in OracleState"));
+                new IllegalStateException("query is required in PrismState"));
 
         String prompt = """
                 Analyze the following query. Respond ONLY with valid JSON (no markdown, no extra text):

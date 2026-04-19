@@ -25,7 +25,7 @@ import java.util.List;
 @Component
 public class LuceneRetriever {
 
-    @Value("${oracle.lucene.index-path}")
+    @Value("${prism.lucene.index-path}")
     private String indexPath;
 
     private StandardAnalyzer analyzer;

@@ -10,18 +10,18 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
 @Configuration
-public class OracleConfig {
+public class PrismConfig {
 
-    @Value("${oracle.groq.api-key}")
+    @Value("${prism.groq.api-key}")
     private String groqApiKey;
 
-    @Value("${oracle.groq.base-url}")
+    @Value("${prism.groq.base-url}")
     private String groqBaseUrl;
 
-    @Value("${oracle.groq.model}")
+    @Value("${prism.groq.model}")
     private String groqModel;
 
-    @Value("${oracle.groq.temperature}")
+    @Value("${prism.groq.temperature}")
     private double temperature;
 
     /**
