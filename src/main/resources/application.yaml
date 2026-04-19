@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: oracle-rag
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+
+oracle:
+  groq:
+    api-key: ${GROQ_API_KEY}
+    base-url: https://api.groq.com/openai/v1
+    model: llama-3.3-70b-versatile
+    temperature: 0.1
+  chroma:
+    url: ${CHROMA_URL:http://localhost:8000}
+    documents-collection: oracle_documents
+    episodic-collection: oracle_episodic
+  lucene:
+    index-path: ${LUCENE_INDEX_PATH:./lucene-index}
+  sqlite:
+    db-path: ${SQLITE_DB_PATH:./oracle-semantic.db}
+  retrieval:
+    top-k: 5
+    rrf-k: 60
+  critic:
+    max-retries: 2

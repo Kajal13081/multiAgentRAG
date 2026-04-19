@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://repo1.maven.org/maven2/dev/langchain4j/langchain4j-embeddings-all-minilm-l6-v2/maven-metadata.xml\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/org/bsc/langgraph4j/langgraph4j-core/maven-metadata.xml\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/dev/langchain4j/langchain4j-bom/maven-metadata.xml\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/dev/langchain4j/langchain4j/maven-metadata.xml\")",
+      "Bash(curl -s \"https://repo1.maven.org/maven2/dev/langchain4j/langchain4j-bom/1.0.0/langchain4j-bom-1.0.0.pom\")",
+      "Bash(jar tf *)",
+      "Bash(javap -cp \"/c/Users/kajal.kumari1/.m2/repository/org/bsc/langgraph4j/langgraph4j-core/1.5.7/langgraph4j-core-1.5.7.jar\" org.bsc.langgraph4j.StateGraph)",
+      "Bash(javap -cp \"/c/Users/kajal.kumari1/.m2/repository/org/bsc/langgraph4j/langgraph4j-core/1.5.7/langgraph4j-core-1.5.7.jar\" org.bsc.langgraph4j.state.AgentState)",
+      "Bash(javap *)",
+      "Bash(./mvnw compile *)",
+      "Bash(curl *)",
+      "Bash(dot -V)",
+      "Bash(java -version)",
+      "Bash(pip show *)",
+      "Bash(python -m pip list)",
+      "Bash(python -m pip install matplotlib pillow graphviz)",
+      "Bash(python -c \"import graphviz; g = graphviz.Digraph\\(\\); g.node\\('test'\\); print\\(g.render\\(format='png', cleanup=True\\)\\)\")",
+      "Bash(python docs/diagrams/architecture.py)",
+      "Bash(python docs/diagrams/class_diagram.py)",
+      "Bash(python docs/diagrams/er_diagram.py)",
+      "Bash(python docs/diagrams/sequence_diagrams.py)",
+      "Bash(python docs/diagrams/dataflow.py)"
+    ]
+  }
+}
