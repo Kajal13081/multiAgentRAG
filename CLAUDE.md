@@ -1,7 +1,6 @@
 # ORACLE — Multi-Agent RAG: Developer Guide
 
 > **ORACLE** = Orchestrated Reasoning And Contextual Learning Engine
-> Every Claude Code session in this directory auto-loads this file.
 
 ---
 
@@ -184,10 +183,3 @@ Update the properties in `pom.xml`:
 ```
 
 ---
-
-## What NOT to do
-
-- Do not add Docker/docker-compose — not in scope.
-- Do not add tests — not in scope for now.
-- Do not add authentication or multi-tenancy — not in scope.
-- Do not change the package from `com.multiagentrag`.
